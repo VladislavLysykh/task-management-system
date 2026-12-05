@@ -84,6 +84,8 @@ flowchart TD
     API --> Background
     Background --> SMTP
 ```
+Подробное описание архитектуры представлено
+в документе [Архитектура приложения](docs/architecture.md).
 
 ## Структура проекта
 
