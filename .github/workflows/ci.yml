@@ -19,7 +19,7 @@ jobs:
 
     env:
       APP_NAME: Task Management System
-      APP_VERSION: "0.1.0"
+      app_version: str = "1.0.0"
       DEBUG: "false"
 
       POSTGRES_HOST: "127.0.0.1"
