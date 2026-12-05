@@ -19,7 +19,7 @@ from src.notifications import email
 def mailpit():
 
     with DockerContainer(
-        "axllent/mailpit@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4"
+        "axllent/mailpit@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e"
     ).with_exposed_ports(
         1025,
         8025,

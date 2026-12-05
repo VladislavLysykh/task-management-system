@@ -1,14 +1,11 @@
 name: task-management-system
 
 services:
-
   app:
     build:
       context: .
       dockerfile: Dockerfile
-
     image: task-management-system:local
-
     restart: unless-stopped
 
     env_file:
@@ -50,7 +47,6 @@ services:
 
   db:
     image: postgres:15
-
     restart: unless-stopped
 
     environment:
@@ -71,8 +67,7 @@ services:
       start_period: 10s
 
   mailpit:
-    image: axllent/mailpit:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
-
+    image: axllent/mailpit@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
     restart: unless-stopped
 
     ports:
