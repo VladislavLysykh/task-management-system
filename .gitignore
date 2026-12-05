@@ -1,0 +1,61 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Development tools
+.vscode/
+.idea/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Test and coverage reports
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Additional test reports
+test-results.xml
+
+# Local development settings
+.vscode/
+.idea/
+
+# Private keys
+*.pem
+*.key
+
+# Environment files
+.env.*
+!.env.example
+
+!.coveragerc

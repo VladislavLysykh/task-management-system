@@ -1,0 +1,50 @@
+# Git
+.git
+.gitignore
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Tests
+tests/
+.pytest_cache/
+pytest.ini
+
+# Coverage
+.coverage
+.coverage.*
+.coveragerc
+htmlcov/
+coverage.xml
+
+# Development tools
+.vscode/
+.idea/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# Operating system files
+Thumbs.db
+.DS_Store

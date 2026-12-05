@@ -1,0 +1,82 @@
+name: task-management-system
+
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: task-management-system:local
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      DEBUG: "false"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+    command:
+      - sh
+      - -c
+      - |
+        python -m alembic upgrade head &&
+        exec python -m uvicorn src.main:app --host 0.0.0.0 --port 8000
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  db:
+    image: postgres:15
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  mailpit:
+    image: axllent/mailpit:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  postgres_data:

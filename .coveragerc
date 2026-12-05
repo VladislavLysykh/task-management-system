@@ -1,0 +1,14 @@
+[run]
+source = src
+branch = True
+
+[report]
+show_missing = True
+skip_empty = True
+precision = 2
+
+[html]
+directory = htmlcov
+
+[xml]
+output = coverage.xml
